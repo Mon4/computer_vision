@@ -1,0 +1,56 @@
+Model: "model"
+__________________________________________________________________________________________________
+ Layer (type)                   Output Shape         Param #     Connected to                     
+==================================================================================================
+ image (InputLayer)             [(None, 144, 144, 3  0           []                               
+                                )]                                                                
+                                                                                                  
+ conv2d (Conv2D)                (None, 144, 144, 16  448         ['image[0][0]']                  
+                                )                                                                 
+                                                                                                  
+ batch_normalization (BatchNorm  (None, 144, 144, 16  64         ['conv2d[0][0]']                 
+ alization)                     )                                                                 
+                                                                                                  
+ max_pooling2d (MaxPooling2D)   (None, 72, 72, 16)   0           ['batch_normalization[0][0]']    
+                                                                                                  
+ conv2d_1 (Conv2D)              (None, 72, 72, 32)   4640        ['max_pooling2d[0][0]']          
+                                                                                                  
+ batch_normalization_1 (BatchNo  (None, 72, 72, 32)  128         ['conv2d_1[0][0]']               
+ rmalization)                                                                                     
+                                                                                                  
+ max_pooling2d_1 (MaxPooling2D)  (None, 36, 36, 32)  0           ['batch_normalization_1[0][0]']  
+                                                                                                  
+ conv2d_2 (Conv2D)              (None, 36, 36, 64)   18496       ['max_pooling2d_1[0][0]']        
+                                                                                                  
+ batch_normalization_2 (BatchNo  (None, 36, 36, 64)  256         ['conv2d_2[0][0]']               
+ rmalization)                                                                                     
+                                                                                                  
+ max_pooling2d_2 (MaxPooling2D)  (None, 18, 18, 64)  0           ['batch_normalization_2[0][0]']  
+                                                                                                  
+ conv2d_3 (Conv2D)              (None, 18, 18, 128)  73856       ['max_pooling2d_2[0][0]']        
+                                                                                                  
+ batch_normalization_3 (BatchNo  (None, 18, 18, 128)  512        ['conv2d_3[0][0]']               
+ rmalization)                                                                                     
+                                                                                                  
+ max_pooling2d_3 (MaxPooling2D)  (None, 9, 9, 128)   0           ['batch_normalization_3[0][0]']  
+                                                                                                  
+ conv2d_4 (Conv2D)              (None, 9, 9, 256)    295168      ['max_pooling2d_3[0][0]']        
+                                                                                                  
+ batch_normalization_4 (BatchNo  (None, 9, 9, 256)   1024        ['conv2d_4[0][0]']               
+ rmalization)                                                                                     
+                                                                                                  
+ max_pooling2d_4 (MaxPooling2D)  (None, 4, 4, 256)   0           ['batch_normalization_4[0][0]']  
+                                                                                                  
+ flatten (Flatten)              (None, 4096)         0           ['max_pooling2d_4[0][0]']        
+                                                                                                  
+ dense (Dense)                  (None, 256)          1048832     ['flatten[0][0]']                
+                                                                                                  
+ class_out (Dense)              (None, 9)            2313        ['dense[0][0]']                  
+                                                                                                  
+ box_out (Dense)                (None, 2)            514         ['dense[0][0]']                  
+                                                                                                  
+==================================================================================================
+Total params: 1,446,251
+Trainable params: 1,445,259
+Non-trainable params: 992
+__________________________________________________________________________________________________
